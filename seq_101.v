@@ -11,15 +11,18 @@ Design Engineer:
 Date:
 -----------------------------------------------------------*/
 
-module seq_101 (out, state, in, clk, rst_n);
+module seq_101 (out, clk_out, clk_led, state, in, clk, clk_in, rst_n);
 // Ports
 	input 				in;
 	input					clk;
+	input					clk_in;
 	input 				rst_n;
+	output reg			clk_led = 1'b0;
+	output reg 			clk_out = 1'b0;
 	output reg 			out;
 	output reg [1:0] 	state;
 	
-//1s clock @50MHz
+//3s clock
  parameter integer TICKS_500MS = 5; // no. of ticks per 0.5s
  reg [24:0] tick_cnt = 25'b0; // count 0..24_999_999
 
@@ -32,7 +35,6 @@ module seq_101 (out, state, in, clk, rst_n);
     else tick_cnt <= tick_cnt + 25'b1;
 
  end 
-endmodule
 
 // State Assignment
 	parameter [1:0] S0 = 2'b00;
