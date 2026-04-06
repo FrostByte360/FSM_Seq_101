@@ -22,12 +22,12 @@ module seq_101 (out, clk_out, clk_led, state, in, clk, clk_in, rst_n);
 	output reg 			out;
 	output reg [1:0] 	state;
 	
-//3s clock
- parameter integer ticks_3s = 150_000_000;
+// Clock (50MHz)
+ parameter integer tick_halfS = 150_000_000;
  reg [27:0] tick_cnt = 28'b0;
 
  always @ (posedge clk_in) begin
-    if (tick_cnt == ticks_3s - 1) begin
+    if (tick_cnt == tick_halfS - 1) begin
          clk_out <= ~clk_out;
          clk_led <= ~clk_led;
          tick_cnt <= 28'b0;
