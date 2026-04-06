@@ -18,7 +18,7 @@ module testbench();
 	);
 
 // Apply Stimuli
-	initial clk = 0;
+	initial clk = 1'b0; // Sets initial value to 0
 	always #1 clk = ~clk;
 	
 	initial begin
