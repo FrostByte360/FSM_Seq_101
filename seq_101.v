@@ -22,7 +22,7 @@ module seq_101 (out, clk_out, clk_led, state, in, clk, clk_in, rst_n);
 	output reg 			out;
 	output reg [1:0] 	state;
 	
-// Clock (50MHz)
+/* Clock (50MHz)
  parameter integer tick_halfS = 150_000_000;
  reg [27:0] tick_cnt = 28'b0;
 
@@ -34,7 +34,7 @@ module seq_101 (out, clk_out, clk_led, state, in, clk, clk_in, rst_n);
      end
 		else
 			tick_cnt <= tick_cnt + 1;
- end 
+ end */
 
 // State Assignment
 	parameter [1:0] S0 = 2'b00;

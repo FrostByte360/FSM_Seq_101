@@ -8,14 +8,6 @@
 					"strict" : false
 				},
 				{
-					"name" : "clk_out",
-					"strict" : false
-				},
-				{
-					"name" : "clk_led",
-					"strict" : false
-				},
-				{
 					"name" : "state[0]",
 					"strict" : false
 				},
@@ -33,10 +25,6 @@
 				},
 				{
 					"name" : "rst_n",
-					"strict" : false
-				},
-				{
-					"name" : "clk_in",
 					"strict" : false
 				}
 			]
