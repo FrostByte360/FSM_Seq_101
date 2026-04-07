@@ -11,38 +11,22 @@ Design Engineer:
 Date:
 -----------------------------------------------------------*/
 
-module seq_101 (out, clk_out, clk_led, state, in, clk, clk_in, rst_n);
+module seq_101 (out, state, in, clk, rst_n);
 // Ports
 	input 				in;
 	input					clk;
-	input					clk_in;
 	input 				rst_n;
-	output reg			clk_led = 1'b0;
-	output reg 			clk_out = 1'b0;
 	output reg 			out;
 	output reg [1:0] 	state;
 	
-/* Clock (50MHz)
- parameter integer tick_halfS = 150_000_000;
- reg [27:0] tick_cnt = 28'b0;
-
- always @ (posedge clk_in) begin
-    if (tick_cnt == tick_halfS - 1) begin
-         clk_out <= ~clk_out;
-         clk_led <= ~clk_led;
-         tick_cnt <= 28'b0;
-     end
-		else
-			tick_cnt <= tick_cnt + 1;
- end */
-
 // State Assignment
-	parameter [1:0] S0 = 2'b00;
-	parameter [1:0] S1 = 2'b01;
-	parameter [1:0] S2 = 2'b10;
-	parameter [1:0] S3 = 2'b11;
-	reg [1:0] nxt;
-	reg [1:0] pre;
+	localparam [1:0] S0 = 2'b00;
+	localparam [1:0] S1 = 2'b01;
+	localparam [1:0] S2 = 2'b10;
+	localparam [1:0] S3 = 2'b11;
+	
+	reg [1:0] nxt = 1'b0;
+	reg [1:0] pre = 1'b0;
 	
 // Input Block
 	always @ (in, pre) begin
